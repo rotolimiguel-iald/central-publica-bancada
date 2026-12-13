@@ -91,8 +91,8 @@ class Coordination:
         from .transport import configuration
         config=configuration()
         enabled=bool(config.get('enabled'))
-        value.update(project_id=PROJECT,work_assistance_optional=True,automatic_polling=enabled,
-                     transport='CODEX_APP_HEARTBEAT' if enabled else 'CODEX_APP_ON_DEMAND')
+        value.update(project_id=PROJECT,work_assistance_optional=True,automatic_polling=enabled and config.get('kind') != 'CODEX_QUEUE_ON_NEW_REQUEST',
+                     transport=config.get('kind','CODEX_APP_HEARTBEAT') if enabled else 'CODEX_APP_ON_DEMAND')
         # Only the non-secret job identifier enters the external-app URL.
         prompt=(f'Processe a coordenação IALD {job_id}. Leia {BASE / "COORDINATOR.md"} e siga o fluxo '
             'até a resposta final. ChatGPT/Física é assistência opcional: use quando útil e disponível; '

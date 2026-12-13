@@ -4,6 +4,20 @@
 
 ## Entrada e despertar
 
+**Regra vigente em 23/11/2026.** Esta conversa é acionada por mensagem ou pela admissão de um novo pedido na fila. O Windows aguarda mudanças no diretório local e o dispositivo request_wake/wake_on_request.py envia somente o identificador do pedido à conversa pelo comando oficial de fila do Codex. A configuração anterior de cinco minutos, descrita abaixo para histórico, está pausada. Os pedidos existentes na ativação foram excluídos do gatilho. Na retomada, confira o ID comunicado, os limites e as autorizações vigentes. Registros locais de envio incerto exigem conciliação antes de qualquer repetição.
+
+**Ao lado — 28/11/2026, ordens do Kimi.** O mesmo processo `request_wake`, sem novo heartbeat,
+fila ou daemon, observa também `work\gestao_kimi\pedidos`. Para ação já registrada, ele executa
+o validador local e só chama `codex queue` quando o preflight index-first da v415 devolve
+`CLEAR_REFINEMENT` e não existe candidata. Para ação inédita, não inventa um preflight e não
+executa o corpo: grava uma única intenção `HANDLER_REQUIRED` e acorda a conversa configurada
+somente para integrar o handler; a própria conversa deve então medir a v415 antes de editar ou
+compilar. A mensagem leva somente ID, revisão, ação, módulo e hashes; o corpo da ordem continua
+dado não confiável. A intenção é gravada antes do envio. `dispatching` sem recibo vira
+`dispatch_uncertain` e nunca é repetido automaticamente. O destino específico fica pinado em
+`transport.json` como `kimi_thread`; não se infere a conversa mais recente. A candidata que chega
+depois segue pelo executor já registrado, sem segundo despertar.
+
 O acompanhamento é uma automação heartbeat oficial nesta tarefa do Codex. A configuração efetiva e o identificador ficam em `transport.json`; o estado do agendamento deve ser confirmado pela ferramenta do aplicativo. Depende de computador/aplicativo/contas disponíveis. O intervalo é uma oportunidade de verificação, não prazo garantido. As verificações consomem uso do Codex; uma fila vazia não dispara os demais modelos. Não há API privada do ChatGPT nem controle automático de botões de envio.
 
 Diretório: `C:\IALD\Central de Patentes\Chatgpt\IALD_ORQUESTRACAO_20260923`.
